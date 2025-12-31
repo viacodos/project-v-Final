@@ -1,0 +1,122 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Sparkles, MapPin, Calendar, Users } from "lucide-react";
+import { TravelQuestionnaire } from "@/components/Hero";
+
+const PlanYourTravel = () => {
+  const [showQuestionnaire, setShowQuestionnaire] = useState(false);
+
+  if (showQuestionnaire) {
+    return (
+      <div className="fixed inset-0 z-50 bg-background overflow-y-auto">
+        <TravelQuestionnaire onClose={() => setShowQuestionnaire(false)} />
+      </div>
+    );
+  }
+
+  return (
+    <section id="plan" className="py-24 bg-gradient-dark relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-3xl" />
+      
+      {/* Pattern Overlay */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0" style={{ 
+          backgroundImage: 'radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)',
+          backgroundSize: '40px 40px'
+        }} />
+      </div>
+
+      <div className="container mx-auto px-4 relative">
+        <div className="max-w-5xl mx-auto">
+          {/* Header */}
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-accent rounded-2xl mb-6 shadow-glow animate-glow">
+              <Sparkles className="text-accent-foreground" size={28} />
+            </div>
+            
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground mb-6">
+              Plan Your Perfect
+              <span className="block text-accent">Sri Lankan Adventure</span>
+            </h2>
+            
+            <p className="text-lg text-primary-foreground/80 max-w-2xl mx-auto mb-10">
+              Answer a few simple questions and let our experts craft a personalized itinerary 
+              tailored to your preferences, budget, and travel style.
+            </p>
+
+            <Button 
+              onClick={() => setShowQuestionnaire(true)}
+              variant="hero"
+              size="xl"
+              className="group"
+            >
+              <Sparkles size={20} className="group-hover:rotate-12 transition-transform" />
+              Start Planning Now
+            </Button>
+          </div>
+
+          {/* Feature Cards */}
+          <div className="grid md:grid-cols-3 gap-6 mt-20">
+            <div className="bg-card rounded-2xl p-8 shadow-elegant hover-lift animate-fade-up">
+              <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+                <Calendar className="text-accent" size={24} />
+              </div>
+              <h3 className="font-serif font-bold text-xl text-foreground mb-3">
+                Flexible Planning
+              </h3>
+              <p className="text-muted-foreground">
+                Choose your travel dates, duration, and preferences at your own pace
+              </p>
+            </div>
+
+            <div className="bg-card rounded-2xl p-8 shadow-elegant hover-lift animate-fade-up animation-delay-100">
+              <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+                <MapPin className="text-primary" size={24} />
+              </div>
+              <h3 className="font-serif font-bold text-xl text-foreground mb-3">
+                Personalized Routes
+              </h3>
+              <p className="text-muted-foreground">
+                Get customized itineraries based on your interests and travel style
+              </p>
+            </div>
+
+            <div className="bg-card rounded-2xl p-8 shadow-elegant hover-lift animate-fade-up animation-delay-200">
+              <div className="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mb-6">
+                <Users className="text-accent" size={24} />
+              </div>
+              <h3 className="font-serif font-bold text-xl text-foreground mb-3">
+                Expert Guidance
+              </h3>
+              <p className="text-muted-foreground">
+                Our local experts will help you discover hidden gems and authentic experiences
+              </p>
+            </div>
+          </div>
+
+          {/* Stats */}
+          <div className="mt-16 bg-primary-foreground/5 backdrop-blur-sm rounded-3xl p-10 border border-primary-foreground/10">
+            <div className="grid md:grid-cols-3 gap-8 text-center">
+              <div>
+                <p className="text-5xl font-bold text-primary-foreground mb-2">2000+</p>
+                <p className="text-primary-foreground/70 font-medium">Happy Travelers</p>
+              </div>
+              <div className="md:border-x md:border-primary-foreground/10">
+                <p className="text-5xl font-bold text-accent mb-2">50+</p>
+                <p className="text-primary-foreground/70 font-medium">Tour Packages</p>
+              </div>
+              <div>
+                <p className="text-5xl font-bold text-primary-foreground mb-2">15+</p>
+                <p className="text-primary-foreground/70 font-medium">Destinations</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default PlanYourTravel;
